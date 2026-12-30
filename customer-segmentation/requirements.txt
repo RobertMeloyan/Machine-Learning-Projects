@@ -1,0 +1,8 @@
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+matplotlib==3.11.2
+kagglehub==1.0.4
+umap-learn==0.6.1
+ipywidgets>=8.1,<9
+jupyterlab>=4,<5

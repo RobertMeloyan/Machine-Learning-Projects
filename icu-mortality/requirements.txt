@@ -1,0 +1,10 @@
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+matplotlib==3.11.2
+joblib==1.6.0
+xgboost-cpu==3.1.3 ; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.1.3 ; sys_platform != "linux" or platform_machine != "x86_64"
+shap==0.54.1
+ipywidgets>=8.1,<9
+jupyterlab>=4,<5
