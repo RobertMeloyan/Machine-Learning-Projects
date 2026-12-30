@@ -1,16 +1,17 @@
 # CIFAR-10 image classification
 
-Which objects does a small network confuse in 32 × 32 images? The [notebook](cifar10_cnn.ipynb) compares all ten classes and counts errors in both directions for each pair.
+The network correctly classified **7,866 of 10,000 images (78.66%)**. Extending training from 8 to 25 epochs improved test accuracy by 5.81 percentage points. The largest remaining confusion was between cats and dogs. There were 166 cats predicted as dogs and 116 dogs predicted as cats.
 
-**The network classified 7,285 of 10,000 test images correctly (72.85%).** Macro F1 was 0.727. Cats and dogs accounted for 342 errors in the confusion matrix. The model labeled 175 cats as dogs and 167 dogs as cats.
+| Run | Selected epoch | Validation accuracy | Test accuracy | Macro F1 |
+|---|---:|---:|---:|---:|
+| Initial | 8 | 73.20% | 72.85% | 0.727 |
+| Extended | 23 | 79.14% | 78.66% | 0.785 |
 
-## Evaluation
+## How I compared the runs
 
-I held out 500 images per class from the training data. Random crops and horizontal flips apply only to the remaining 45,000 images. The 5,000 validation images determine which epoch to keep. The official 10,000 test images are evaluated once after reloading the selected weights.
+I held out 500 images per class from the training data. Only the other 45,000 images receive random flips and crops. In each run, the 5,000 validation images determine which epoch to keep. Both runs report results on the same official test set.
 
-The network has three convolution blocks and 683,274 trainable parameters. I used Adam, a cosine learning rate schedule and a batch size of 128 for eight epochs. Epoch 8 reached 73.20% validation accuracy.
-
-The earlier 20-epoch run used test accuracy to select a checkpoint. That score is not directly comparable with this run.
+The three-block CNN has 683,274 trainable parameters. The first eight epochs used Adam with an initial learning rate of 0.001. I reloaded the best weights and restarted Adam at 0.0007 for another 17 epochs. Both stages used cosine decay and batches of 128. The [notebook](cifar10_cnn.ipynb) includes the curves and the full confusion matrix.
 
 ## Run
 

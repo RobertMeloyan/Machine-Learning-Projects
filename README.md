@@ -5,7 +5,7 @@ Three studies in clustering, image classification and risk estimation. Each fold
 | Project | Approach | Finding or status |
 |---|---|---|
 | [Customer segmentation](customer-segmentation/) | PCA, K-Means and Gaussian mixtures | The higher-spending group averaged 2.0 discounted purchases versus 2.5 in the other group. |
-| [CIFAR-10 image classification](cifar10-cnn/) | Convolutional network in PyTorch | 72.85% test accuracy. Cats and dogs were the most frequently confused pair. |
+| [CIFAR-10 image classification](cifar10-cnn/) | Convolutional network in PyTorch | 78.66% test accuracy over 25 epochs. Cats and dogs were the most frequently confused pair. |
 | [ICU mortality prediction](icu-mortality/) | XGBoost, probability calibration and SHAP | Patient separation and scoring tested on synthetic data. Evaluation on real records is pending. |
 
 ## Running a project
