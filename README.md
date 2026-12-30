@@ -1,22 +1,21 @@
-# Machine Learning Projects
+# Robert Meloyan | Machine learning and deep learning
 
-Three studies in clustering, image classification and risk estimation. Each folder contains a notebook, a short write-up and the packages needed to run it.
+Three projects on shopping habits, image classification and ICU mortality. Open a notebook to read the code on GitHub. The first two include charts and results. The ICU notebook requires a separate dataset to run.
 
-| Project | Approach | Finding or status |
+| Project | What I found | Notebook |
 |---|---|---|
-| [Customer segmentation](customer-segmentation/) | PCA, K-Means and Gaussian mixtures | The higher-spending group averaged 2.0 discounted purchases versus 2.5 in the other group. |
-| [CIFAR-10 image classification](cifar10-cnn/) | Convolutional network in PyTorch | 78.66% test accuracy over 25 epochs. Cats and dogs were the most frequently confused pair. |
-| [ICU mortality prediction](icu-mortality/) | XGBoost, probability calibration and SHAP | Patient separation and scoring tested on synthetic data. Evaluation on real records is pending. |
+| [Customer segmentation](customer-segmentation/) | The higher-spending group averaged 2.0 discounted purchases per customer, compared with 2.5 in the other group. | [PCA and K-Means](customer-segmentation/customer_segmentation.ipynb) |
+| [CIFAR-10](cifar10-cnn/) | The CNN classified 7,866 of 10,000 images correctly (78.66%). Cats and dogs accounted for 282 errors. | [Image classification in PyTorch](cifar10-cnn/cifar10_cnn.ipynb) |
+| [ICU mortality](icu-mortality/) | In the original validation run, 31% of alerts corresponded to deaths. I tested the revised code on synthetic records only. | [XGBoost and calibration](icu-mortality/icu_mortality.ipynb) |
 
-## Running a project
+## Run a notebook
 
-Use Python 3.12. Open a terminal in the project folder and create a virtual environment. Check that project's README for data access and CPU installation options.
+Each folder contains a notebook, a README and a list of dependencies. With Python 3.12, open a terminal in the project folder and run
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m jupyter lab
 ```
 
-In Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. Open the notebook and run the cells in order. The ICU project requires an authorized local CSV. Datasets and trained models are excluded from this collection.
+Open the notebook in Jupyter or VS Code, select the same Python environment and choose **Run All**.
+
+Start with customer segmentation for the quickest example. CIFAR-10 downloads the images and trains for 25 epochs. The ICU notebook requires an authorized local CSV.
